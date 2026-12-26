@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: qoe-dashboard
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: QOE_USERNAME
+        sync: false
+      - key: QOE_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
